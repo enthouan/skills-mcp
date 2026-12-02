@@ -1,6 +1,6 @@
 # Shared MCP skills
 
-[MCP release notes](mcp-release-notes/SKILL.md) is a writing guide and a read-only GitHub Action for checking an MCP server's changelog.
+The shared [release skill](release/SKILL.md) covers milestone readiness, release notes, artifact verification, publication and recovery checks for MCP servers. The [release-note action](mcp-release-notes/action.yml) automates changelog validation. Each server's release procedure owns its build and publisher.
 
 ## Use in a server repository
 
@@ -10,7 +10,7 @@ After checking out the server repository with full history, run `enthouan/skills
 - At release preparation or publication, pass the exact tag (for example `v1.2.0`) as the `release` input. This checks the selected notes even when the version was prepared in an earlier commit. Version sections must contain changes and their linked PRs must have merged.
 - With neither input, the checker validates the format of `Unreleased` offline. An empty `Unreleased` is valid immediately after a release. Earlier releases keep their original format.
 
-Keep the SHA in one workflow. Have the server's local release skill read that pin, then fetch `mcp-release-notes/SKILL.md` from this repository at that revision. Updating that one pin adopts the writing guide and checker together. The server's own release procedure owns building, tagging, publishing, and verification of its artifacts.
+Keep the SHA in one workflow. Have the server's local release skill read that pin, then fetch `release/SKILL.md` from this repository at that revision. Updating that one pin adopts the guide and checker together. Consumers pinned to v1.0.0 can continue to fetch its original `mcp-release-notes/SKILL.md`.
 
 ## Run locally
 
