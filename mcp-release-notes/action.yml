@@ -1,0 +1,23 @@
+name: Check MCP release notes
+description: Check changelog formatting and verify the pull requests cited by new releases.
+inputs:
+  base:
+    description: Git commit to compare for newly introduced release sections
+    required: false
+  release:
+    description: Exact version heading to verify, such as v1.2.0
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Check changelog
+      shell: bash
+      env:
+        NOTES_BASE: ${{ inputs.base }}
+        NOTES_RELEASE: ${{ inputs.release }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        args=()
+        if [[ -n "$NOTES_BASE" ]]; then args+=(--base "$NOTES_BASE"); fi
+        if [[ -n "$NOTES_RELEASE" ]]; then args+=(--release "$NOTES_RELEASE"); fi
+        python3 "$GITHUB_ACTION_PATH/scripts/check.py" "${args[@]}"
