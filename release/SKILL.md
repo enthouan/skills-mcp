@@ -31,11 +31,13 @@ Use `### Added`, `### Changed`, and `### Fixed` as applicable. Use `### Removed`
 
 End every change bullet with one or more Markdown links to its contributing GitHub pull requests. Use an absolute PR URL and a label such as `[#105]`. Verify the links against the release history. An open PR can link to itself in `Unreleased` once it has a number. At the release cut, every linked PR must have merged. Keep previously published sections intact when adopting this convention.
 
+When the project website has a published guide for a change, link directly to the relevant page or section using its guide or section name. In a change bullet, put the guide first in the closing parentheses, then a middle dot and the contributing PR links. If there is no relevant published guide, use the PR links alone. When an upgrade requires action, link the relevant published guide in the **Upgrade note** alongside the instructions.
+
 ### Examples
 
 Feature, from Komodo:
 
-- Export visible resources and permission groups as sanitized TOML. ([#105](https://github.com/enthouan/komodo-mcp/pull/105))
+- Choose which tools clients can call with `KOMODO_ENABLED_TOOLS` and `KOMODO_DISABLED_TOOLS`. ([Select individual tools](https://komodo-mcp.com/reference/configuration/#select-individual-tools) · [#136](https://github.com/enthouan/komodo-mcp/pull/136))
 
 Fix, from Komodo:
 
