@@ -5,7 +5,7 @@ description: Prepare or review releases in MCP server repositories that adopt th
 
 # Release
 
-Use the server repository's release skill or runbook for build commands, artifact names, publication order, and approval boundaries. For a readiness question, report blockers and evidence. Publishing, closing tracker items, and changing milestone scope each require authorization from the task or the repository's established release process.
+Apply the shared release-note and asset conventions below. Use the server repository's release skill or runbook for build commands, publisher implementation, publication order, and approval boundaries. For a readiness question, report blockers and evidence. Publishing, closing tracker items, and changing milestone scope each require authorization from the task or the repository's established release process.
 
 ## Candidate and milestone
 
@@ -51,7 +51,13 @@ Change requiring action, from Trello:
 
 ## Artifacts and publication
 
+Use the same GitHub Release asset layout for new Komodo, Proxmox, SimpleLogin, and Trello releases. The asset list consists of GitHub's automatic `Source code (zip)` and `Source code (tar.gz)` downloads, with zero maintainer-uploaded files.
+
+For releases that ship containers, publish images to the project's registries and link the versioned image, digest, supported platforms, and exact source revision from the release notes. Include named installation and verification guides where published. For source installations, link the tagged source and build instructions. Make the corresponding source, notices, and verification evidence accessible for the shipped version. Source builds may fetch pinned dependencies over the network.
+
+When adopting this layout, reconcile the repository's publisher, verifier, and release instructions with it. Verify the documented source build from the candidate's generated source snapshot, then check the advertised GitHub download after publication. The GitHub Releases API should report zero uploaded assets, with the automatic ZIP and tarball available through its source links. Recover older releases using their original publication contract.
+
 1. **Before tagging**, compare the intended version with the package manifest, runtime-reported version, and registry metadata where applicable. Record the expected artifacts and platforms from this release's runbook, plus the current working version or image digest for rollback.
-2. **Verify the candidate** using the packaged binary or image. Initialize an MCP client, discover tools, and complete a representative read using the repository's supported test path. Record which transports and platforms were exercised. Match archives, images, checksums, SBOMs, signatures, and provenance to the candidate wherever the project promises them.
+2. **Verify the candidate** using the packaged binary, image, or documented build from the candidate source. Initialize an MCP client, discover tools, and complete a representative read using the repository's supported test path. Record which transports and platforms were exercised. Match archives, images, checksums, SBOMs, signatures, and provenance to the candidate wherever the project promises them.
 3. **At publication**, follow the repo's authorized publisher. Confirm the tag resolves to the reviewed commit and that the notes match the reviewed changelog. If a step fails, inspect existing releases, files, images and registry entries before retrying. Use the repo's recovery procedure and preserve immutable tags and digests.
 4. **After publication**, exercise the advertised install path using the released package. Verify the version, download or image identity, and the published installation and upgrade instructions. Record links to the tag, release, CI and artifact evidence. Recheck the release's associated issues. Declare the release complete only when all of them are closed and the promised artifacts have passed verification.
